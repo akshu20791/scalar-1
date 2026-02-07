@@ -1,0 +1,40 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww28900\viewh15500\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs56 \cf0 # You are a Devops engineer and Management want a single script thats checks:\
+   > CPU usage\
+   > Memory Usage\
+   > Disk usage\
+   > OK/Warning/Critical \
+\
+Requirement: \
+ CPU> 80% \'97> WARNING\
+ MEMORY > 75% > Warning\
+Disk > 85% \'97> CRITICAL \
+\
+#!/bin/bash\
+cpu=$(top -bn1 | grep "Cpu" | awk '\{printf "%.0f", 100 - $8\}')\
+mem=$(free | awk '/Mem/ \{printf "%.0f", $3/$2 * 100\}')\
+disk=$(df / | tail -1 | awk '\{print $5\}' | sed 's/%//')\
+echo "CPU useage: $cpu%"\
+echo "Memory usage: $mem%"\
+echo "Disk usage: $disk%"\
+if [ $cpu -gt 80 ] || [ $mem -gt 75 ]\
+then\
+ echo "Warning HIGH Cpu or Memory"\
+fi\
+if [ $disk -gt 85 ]\
+then\
+  echo "Critical: Disk almost full"\
+  exit 2\
+fi\
+\
+#####\
+\
+\
+\
+  }
